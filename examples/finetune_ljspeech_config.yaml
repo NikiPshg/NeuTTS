@@ -1,0 +1,33 @@
+# run info
+restore_from: "neuphonic/neutts-air"
+save_root: "/root/neutts/checkpoints"
+run_name: "neutts-ljspeech-ru"
+
+# dataset
+meta_csv: "/root/16122025en_tune_cleaned.csv"
+root_path: "/root/datasets"
+codes_cache_dir: "/root/datasets/neucodec_cache"
+max_samples: 0  # 0 = use all samples; set >0 to limit for quick test
+
+# encoding parallelism (RTX 4090 — можно агрессивно)
+num_io_workers: 32   # CPU threads for loading/resampling audio
+gpu_batch_size: 32   # audio files per GPU batch
+
+# model info
+codebook_size: 65536
+max_seq_len: 2048
+lr: 0.00002
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.02
+
+# phonemizer
+language: "ru"
+
+# train info
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 5000
+logging_steps: 50
+save_steps: 500
+seed: 1337
+dataloader_num_workers: 8
